@@ -10,29 +10,9 @@
           "videoId": "LRpVz9BQ0UY",
           "duration": "5:12"
         },
+        
         {
           "id": 2,
-          "title": "かきくけこ শেখা",
-          "subtitle": "Ka Series",
-          "videoId": "YOUTUBE_VIDEO_ID_2",
-          "duration": "4:30"
-        },
-        {
-          "id": 3,
-          "title": "さしすせそ শেখা",
-          "subtitle": "Sa Series",
-          "videoId": "YOUTUBE_VIDEO_ID_3",
-          "duration": "5:00"
-        },
-        {
-          "id": 4,
-          "title": "たちつてと শেখা",
-          "subtitle": "Ta Series",
-          "videoId": "YOUTUBE_VIDEO_ID_4",
-          "duration": "5:20"
-        },
-        {
-          "id": 5,
           "title": "なにぬねの শেখা",
           "subtitle": "Na Series",
           "videoId": "YOUTUBE_VIDEO_ID_5",
