@@ -6,17 +6,37 @@
         {
           "id": 1,
           "title": "あいうえお শেখা",
-          "subtitle": "Sa Series",
+          "subtitle": "Hiragana Basics",
           "videoId": "https://youtu.be/LRpVz9BQ0UY?si=6b7HRwg5lGLdDPiq",
-          "duration": "2:02"
+          "duration": "5:12"
         },
-       
         {
           "id": 2,
+          "title": "かきくけこ শেখা",
+          "subtitle": "Ka Series",
+          "videoId": "YOUTUBE_VIDEO_ID_2",
+          "duration": "4:30"
+        },
+        {
+          "id": 3,
           "title": "さしすせそ শেখা",
           "subtitle": "Sa Series",
           "videoId": "YOUTUBE_VIDEO_ID_3",
           "duration": "5:00"
+        },
+        {
+          "id": 4,
+          "title": "たちつてと শেখা",
+          "subtitle": "Ta Series",
+          "videoId": "YOUTUBE_VIDEO_ID_4",
+          "duration": "5:20"
+        },
+        {
+          "id": 5,
+          "title": "なにぬねの শেখা",
+          "subtitle": "Na Series",
+          "videoId": "YOUTUBE_VIDEO_ID_5",
+          "duration": "4:45"
         }
       ]
     },
@@ -27,14 +47,14 @@
           "id": 1,
           "title": "アイウエオ শেখা",
           "subtitle": "Katakana Basics",
-          "videoId": "YOUTUBE_VIDEO_ID_4",
+          "videoId": "YOUTUBE_VIDEO_ID_6",
           "duration": "5:15"
         },
         {
           "id": 2,
           "title": "カキクケコ শেখা",
           "subtitle": "Ka Series",
-          "videoId": "YOUTUBE_VIDEO_ID_5",
+          "videoId": "YOUTUBE_VIDEO_ID_7",
           "duration": "4:40"
         }
       ]
