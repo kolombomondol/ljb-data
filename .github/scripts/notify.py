@@ -6,6 +6,8 @@ from google.oauth2 import service_account
 ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 LINK = re.compile(r"(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/|/v/)([A-Za-z0-9_-]{11})")
 
+TITLE = "নতুন ভিডিও যুক্ত হয়েছে"
+
 
 def extract(value):
     value = (value or "").strip()
@@ -16,18 +18,17 @@ def extract(value):
 
 
 def videos(text):
-    """(ক্যাটাগরি, ভিডিও ID) -> (ক্যাটাগরির নাম, ভিডিও)"""
+    """(ক্যাটাগরি, ভিডিও ID) -> ভিডিও"""
     try:
         data = json.loads(text)
     except Exception:
         return {}
     out = {}
     for key, category in data.get("categories", {}).items():
-        name = category.get("title") or key
         for v in category.get("videos", []):
             vid = extract(v.get("videoId"))
             if vid:
-                out[(key, vid)] = (name, v)
+                out[(key, vid)] = v
     return out
 
 
@@ -43,27 +44,20 @@ if old_text is None:
     raise SystemExit
 
 old = videos(old_text)
-added = [item for key, item in videos(new_text).items() if key not in old]
+added = [v for key, v in videos(new_text).items() if key not in old]
 if not added:
     print("নতুন কোনো ভিডিও নেই")
     raise SystemExit
 
-# শিরোনাম: ক্যাটাগরির নাম
-names = []
-for name, _ in added:
-    if name not in names:
-        names.append(name)
-title = " ও ".join(names)
-
-# লেখা: ভিডিওর নাম
+# নিচের লাইন: ভিডিওর নাম
 if len(added) == 1:
-    v = added[0][1]
+    v = added[0]
     body = v.get("title", "")
     if v.get("subtitle"):
         body += " • " + v["subtitle"]
 else:
-    titles = [v.get("title", "") for _, v in added[:2]]
-    body = f"{len(added)}টি নতুন ভিডিও • " + ", ".join(titles)
+    names = ", ".join(v.get("title", "") for v in added[:2])
+    body = f"{len(added)}টি নতুন ভিডিও • {names}"
     if len(added) > 2:
         body += "…"
 
@@ -77,11 +71,11 @@ resp = requests.post(
     headers={"Authorization": f"Bearer {creds.token}"},
     json={"message": {
         "topic": "new_videos",
-        "data": {"title": title, "body": body},
+        "data": {"title": TITLE, "body": body},
         "android": {"priority": "HIGH"},
     }},
     timeout=30,
 )
-print(title, "|", body)
+print(TITLE, "|", body)
 print(resp.status_code, resp.text)
 resp.raise_for_status()
