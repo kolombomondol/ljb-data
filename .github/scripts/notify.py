@@ -16,16 +16,18 @@ def extract(value):
 
 
 def videos(text):
+    """(ক্যাটাগরি, ভিডিও ID) -> (ক্যাটাগরির নাম, ভিডিও)"""
     try:
         data = json.loads(text)
     except Exception:
         return {}
     out = {}
-    for category in data.get("categories", {}).values():
+    for key, category in data.get("categories", {}).items():
+        name = category.get("title") or key
         for v in category.get("videos", []):
             vid = extract(v.get("videoId"))
             if vid:
-                out[vid] = v
+                out[(key, vid)] = (name, v)
     return out
 
 
@@ -41,20 +43,29 @@ if old_text is None:
     raise SystemExit
 
 old = videos(old_text)
-added = [v for vid, v in videos(new_text).items() if vid not in old]
+added = [item for key, item in videos(new_text).items() if key not in old]
 if not added:
     print("নতুন কোনো ভিডিও নেই")
     raise SystemExit
 
+# শিরোনাম: ক্যাটাগরির নাম
+names = []
+for name, _ in added:
+    if name not in names:
+        names.append(name)
+title = " ও ".join(names)
+
+# লেখা: ভিডিওর নাম
 if len(added) == 1:
-    v = added[0]
-    title = "নতুন ভিডিও যুক্ত হয়েছে"
+    v = added[0][1]
     body = v.get("title", "")
     if v.get("subtitle"):
         body += " • " + v["subtitle"]
 else:
-    title = "নতুন ভিডিও যুক্ত হয়েছে"
-    body = f"{len(added)}টি নতুন ভিডিও দেখুন"
+    titles = [v.get("title", "") for _, v in added[:2]]
+    body = f"{len(added)}টি নতুন ভিডিও • " + ", ".join(titles)
+    if len(added) > 2:
+        body += "…"
 
 info = json.loads(os.environ["FIREBASE_SERVICE_ACCOUNT"])
 creds = service_account.Credentials.from_service_account_info(
@@ -71,5 +82,6 @@ resp = requests.post(
     }},
     timeout=30,
 )
+print(title, "|", body)
 print(resp.status_code, resp.text)
 resp.raise_for_status()
